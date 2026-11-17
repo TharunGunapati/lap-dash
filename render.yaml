@@ -1,0 +1,17 @@
+# Render deployment settings ("Blueprint").
+# Docs: https://render.com/docs/blueprint-spec
+# plan: free  -> uses Render's free instance type (sleeps after 15 min idle).
+services:
+  - type: web
+    name: lap-dash
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit # redeploy automatically on every push to GitHub
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
